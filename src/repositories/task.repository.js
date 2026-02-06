@@ -4,7 +4,7 @@ const prisma = new PrismaClient();
 export const TaskRepository = {
   findById: (id) => {
     return prisma.task.findUnique({
-      where: { id },
+      where: { id: Number(id) },
     });
   },
   create: (data) => {
@@ -52,8 +52,13 @@ export const TaskRepository = {
 
   update: (id, data) => {
     return prisma.task.update({
-      where: { id },
+      where: {   id: Number(id), },
       data,
+    })
+  },
+  delete:(id)=>{
+    return prisma.task.delete({
+      where :{id:Number(id)}
     })
   }
 
